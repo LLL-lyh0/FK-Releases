@@ -1,11 +1,18 @@
-# 发布暂存区（待上传 GitHub 的资产，由 tools/release-manager 生成）
-/.stage/
-
 # ⚠️ 本仓库**不提交二进制**：
 #   构建产物（exe / msi / apk / aab / basedata）只在本机落盘、经
 #   `gh release create` 挂到 tag 上，不进入 git 历史。
 #   历史里塞二进制会让仓库体积永久膨胀且无法回退，所有版本都改由 Releases 承载。
+
+# 版本目录：一个 tag 一个目录（v2.0.0/、v2.1.0/…）。
+# 里面是二进制 + latest.json + NOTES.md + basedata\，全部不入库。
+/v*/
+
+# 旧布局（仓库根平铺 + .stage 暂存区）的忽略规则，留着以防残留文件被误提交；
+# 新布局已不再产生这些路径。
+/.stage/
 /FKEditor-Desktop-*
 /FKEditor-Android-*
 /basedata/
 /latest.json
+# 发布管理器本机状态（设备标识等，不进仓库）
+/.local/
